@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanche Feliz | POS Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="terminal">
+        <h1>Lanche Feliz 🍎</h1>
+        
+        <div class="field">
+            <label>SELECIONE O PRODUTO</label>
+            <div id="product-grid" class="product-grid">
+            </div>
+        </div>
+        <div class="field">
+            <label>QUANTIDADE</label>
+            <input type="number" id="input-qtd" value="1" min="1">
+        </div>
+
+        <button class="btn-venda" onclick="gerarNota()">FINALIZAR VENDA</button>
+    </div>
+
+    <div id="container-nota">
+        <div class="modal-wrapper">
+            <div class="nota-fiscal" id="print-area">
+                <div class="nota-header">
+                    <strong>QUITANDA LANCHE FELIZ</strong><br>
+                    CNPJ: 00.123.456/0001-00<br>
+                    Brasília - DF
+                </div>
+
+                <div id="data-nota" class="nota-data"></div>
+
+                <div class="nota-item">
+                    <span id="nota-prod-nome">PRODUTO</span>
+                    <span id="nota-prod-total">TOTAL</span>
+                </div>
+                <div id="nota-detalhe" class="nota-subtext">1x R$ 0,00</div>
+
+                <div class="nota-total">
+                    <span>VALOR TOTAL:</span>
+                    <span id="nota-valor-final">R$ 0,00</span>
+                </div>
+
+                <div class="ficha-box">
+                    FICHA: <span id="num-ficha">00</span>
+                </div>
+
+                <div class="nota-footer">
+                    OBRIGADO PELA PREFERÊNCIA!<br>
+                    *** DOCUMENTO SEM VALOR FISCAL ***
+                </div>
+            </div>
+
+            <div class="actions-nota">
+                <button onclick="window.print()" class="btn-print">IMPRIMIR</button>
+                <button onclick="fecharNota()" class="btn-new">NOVA VENDA</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
